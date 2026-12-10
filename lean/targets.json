@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-124634-E25C-mathar-a233125-four-column-generating-function",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ count the $n\\times4$ arrays with entries in $\\{0,1,2,3,4,5\\}$ satisfying the following conditions.\n\n- The upper-left entry is $0$.\n- Two horizontally or vertically adjacent entries are unequal and their sum is not $5$.\n- Read the rows from top to bottom and each row from left to right. Every occurrence of $2$, $3$ or $4$ must have an earlier $1$, and every occurrence of $3$ must also have an earlier $2$.\n\nProve Mathar’s ordinary generating function for these counts.\n$$\n\\sum_{n\\ge 1} a(n)x^n=\\frac{x(10-704x+14336x^2-81920x^3)}{(1-16x)(1-144x+3840x^2-24576x^3)}.\n$$",
+          "title": "Mathar’s generating function for four-column arrays in OEIS A233125",
+          "value": "The rational generating function determines all the counts and explains the fourth-order recurrence listed for A233125."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，设 $a(n)$ 为满足以下条件的 $n\\times4$ 数组的个数。数组的元素取自 $\\{0,1,2,3,4,5\\}$。\n\n- 左上角的元素为 $0$。\n- 水平或竖直相邻的两个元素不相等，且它们的和不为 $5$。\n- 按行从上到下读，每行从左到右读。每次出现 $2$、$3$ 或 $4$ 时，此前必须出现过 $1$。每次出现 $3$ 时，此前还必须出现过 $2$。\n\n证明 Mathar 为这些计数提出的普通生成函数。\n$$\n\\sum_{n\\ge 1} a(n)x^n=\\frac{x(10-704x+14336x^2-81920x^3)}{(1-16x)(1-144x+3840x^2-24576x^3)}.\n$$",
+          "title": "OEIS A233125 四列数组的 Mathar 生成函数",
+          "value": "这一有理生成函数确定了整个计数数列，并给出 A233125 中所列的四阶递推。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. J. Mathar"
+        ],
+        "locator": "OEIS A233125, FORMULA, second line, “Empirical: G.f.”, credited to R. J. Mathar on 31 October 2015.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin defined the array count. R. J. Mathar supplied the empirical generating function. The fixed TrureTuring theorem proves the denominator-cleared identity for the same count at every height. The OEIS entry also lists an equivalent empirical recurrence when taken with the initial terms.\n\nR. H. Hardin 定义了数组计数，R. J. Mathar 给出了经验生成函数。固定版本的 TrureTuring 定理对所有高度证明了同一计数的去分母等式。OEIS 条目还列有经验递推式，它与初值合用即等价于生成函数公式。",
+        "revision": "bc13a710f2f9fa9d1b552aa6557f8d88fbcd1166",
+        "sha256": "e74811bc97cab7eecf7a553e33222adc6c3cbde33eed5537b42d98449d9a94a0"
+      },
+      "state": "preparing",
+      "target_digest": "593697d881819f7c3b4879bf8a34c80217bb7bc85659848dde947329a886c31b"
+    }
+  }
 }
