@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ count the $n\\times4$ arrays with entries in $\\{0,1,2,3,4,5\\}$ satisfying the following conditions.",
+      "id": "array-count",
+      "lean_fragment": "/-- Count the arrays with an upper-left entry equal to zero.\nThe two initial flags record that neither 1 nor 2 was seen before the scan.\nHeight zero contributes no arrays. -/\nnoncomputable def hardinA233125Count (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun A : Fin n × Fin 4 → Fin 6 => hardinA233125Legal A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- The upper-left entry is $0$.",
+      "id": "upper-left-zero",
+      "lean_fragment": "private def hardinA233125Legal {n : ℕ} (A : Fin n × Fin 4 → Fin 6) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Two horizontally or vertically adjacent entries are unequal and their sum is not $5$.",
+      "id": "horizontal-bonds",
+      "lean_fragment": "private def hardinA233125Horizontal (c : HardinA233125Row) : Prop :=\n  ∀ j : Fin 3, c j.castSucc ≠ c j.succ ∧ (c j.castSucc).val + (c j.succ).val ≠ 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Two horizontally or vertically adjacent entries are unequal and their sum is not $5$.",
+      "id": "vertical-bonds",
+      "lean_fragment": "private def hardinA233125Vertical (c d : HardinA233125Row) : Prop :=\n  ∀ j : Fin 4, c j ≠ d j ∧ (c j).val + (d j).val ≠ 5\n\nprivate def hardinA233125Legal {n : ℕ} (A : Fin n × Fin 4 → Fin 6) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧\n    (∀ i, hardinA233125Horizontal (fun j => A (i, j))) ∧\n    (∀ (i : Fin n) (h : i.val + 1 < n),\n      hardinA233125Vertical (fun j => A (i, j)) (fun j => A (⟨i.val + 1, h⟩, j))) ∧\n    hardinA233125Normal (false, false) (fun i j => A (i, j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Read the rows from top to bottom and each row from left to right. Every occurrence of $2$, $3$ or $4$ must have an earlier $1$, and every occurrence of $3$ must also have an earlier $2$.",
+      "id": "row-major-precedence",
+      "lean_fragment": "private def hardinA233125Prior {n : ℕ} (f : Fin n → HardinA233125Row)\n    (i : Fin n) (j : Fin 4) (d : Fin 6) : Prop :=\n  ∃ r k, (r < i ∨ r = i ∧ k < j) ∧ f r k = d\n\nprivate def hardinA233125Normal {n : ℕ} (seen : Bool × Bool)\n    (f : Fin n → HardinA233125Row) : Prop :=\n  ∀ i j, ((f i j = 2 ∨ f i j = 3 ∨ f i j = 4) →\n    seen.1 = true ∨ hardinA233125Prior f i j 1) ∧\n    (f i j = 3 → seen.2 = true ∨ hardinA233125Prior f i j 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "No colour is required to occur except $0$. Diagonal neighbours are unconstrained. Set $a(0)=0$. Interpret the identity as one of formal power series over $\\mathbb Z$, with the denominator cleared in Lean. Its degree-zero coefficient is $1$.",
+      "id": "additional-occurrence-and-diagonals",
+      "lean_fragment": "private def hardinA233125Legal {n : ℕ} (A : Fin n × Fin 4 → Fin 6) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧\n    (∀ i, hardinA233125Horizontal (fun j => A (i, j))) ∧\n    (∀ (i : Fin n) (h : i.val + 1 < n),\n      hardinA233125Vertical (fun j => A (i, j)) (fun j => A (⟨i.val + 1, h⟩, j))) ∧\n    hardinA233125Normal (false, false) (fun i j => A (i, j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "No colour is required to occur except $0$. Diagonal neighbours are unconstrained. Set $a(0)=0$. Interpret the identity as one of formal power series over $\\mathbb Z$, with the denominator cleared in Lean. Its degree-zero coefficient is $1$.",
+      "id": "height-zero-convention",
+      "lean_fragment": "private def hardinA233125Legal {n : ℕ} (A : Fin n × Fin 4 → Fin 6) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧\n    (∀ i, hardinA233125Horizontal (fun j => A (i, j))) ∧\n    (∀ (i : Fin n) (h : i.val + 1 < n),\n      hardinA233125Vertical (fun j => A (i, j)) (fun j => A (⟨i.val + 1, h⟩, j))) ∧\n    hardinA233125Normal (false, false) (fun i j => A (i, j))\n\n/-- Count the arrays with an upper-left entry equal to zero.\nThe two initial flags record that neither 1 nor 2 was seen before the scan.\nHeight zero contributes no arrays. -/\nnoncomputable def hardinA233125Count (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun A : Fin n × Fin 4 → Fin 6 => hardinA233125Legal A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "No colour is required to occur except $0$. Diagonal neighbours are unconstrained. Set $a(0)=0$. Interpret the identity as one of formal power series over $\\mathbb Z$, with the denominator cleared in Lean. Its degree-zero coefficient is $1$.",
+      "id": "formal-series-and-denominator",
+      "lean_fragment": "open PowerSeries in\n/-- The empirical ordinary generating function in OEIS A233125, with its denominator cleared. -/\ndef wishpool_target_prop : Prop :=\n  (1 - 16 * X) * (1 - 144 * X + 3840 * X ^ 2 - 24576 * X ^ 3) *\n      (PowerSeries.mk fun n => (hardinA233125Count n : ℤ)) =\n    X * (10 - 704 * X + 14336 * X ^ 2 - 81920 * X ^ 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove Mathar’s ordinary generating function for these counts.\n$$\n\\sum_{n\\ge 1} a(n)x^n=\\frac{x(10-704x+14336x^2-81920x^3)}{(1-16x)(1-144x+3840x^2-24576x^3)}.\n$$",
+      "id": "mathar-generating-function",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (1 - 16 * X) * (1 - 144 * X + 3840 * X ^ 2 - 24576 * X ^ 3) *\n      (PowerSeries.mk fun n => (hardinA233125Count n : ℤ)) =\n    X * (10 - 704 * X + 14336 * X ^ 2 - 81920 * X ^ 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bc13a710f2f9fa9d1b552aa6557f8d88fbcd1166",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the full coefficient identity over the integers using the literal normalized array count and a cleared denominator.",
+      "credit": "R. H. Hardin defined the count on 4 December 2013. R. J. Mathar signed the empirical generating function on 31 October 2015. The TrureTuring contributors supplied the fixed Lean result for every height.",
+      "motivation": "The rational ordinary generating function determines the number of normalized four-column arrays at each height and gives the recurrence listed in OEIS A233125.",
+      "statement": "For each positive integer $n$, let $a(n)$ count the $n\\times4$ arrays with entries in $\\{0,1,2,3,4,5\\}$ satisfying the following conditions.\n\n- The upper-left entry is $0$.\n- Two horizontally or vertically adjacent entries are unequal and their sum is not $5$.\n- Read the rows from top to bottom and each row from left to right. Every occurrence of $2$, $3$ or $4$ must have an earlier $1$, and every occurrence of $3$ must also have an earlier $2$.\n\nProve Mathar’s ordinary generating function for these counts.\n$$\n\\sum_{n\\ge 1} a(n)x^n=\\frac{x(10-704x+14336x^2-81920x^3)}{(1-16x)(1-144x+3840x^2-24576x^3)}.\n$$",
+      "title": "Mathar’s generating function for four-column arrays in OEIS A233125"
+    },
+    "zh": {
+      "contribution": "Lean 按原条件定义数组计数，在整数形式幂级数环中以去分母的等式表达所有系数的关系。",
+      "credit": "R. H. Hardin 于 2013 年 12 月 4 日给出数组计数定义。R. J. Mathar 于 2015 年 10 月 31 日署名给出经验生成函数。TrureTuring 贡献者给出了适用于所有高度的固定 Lean 定理。",
+      "motivation": "有理普通生成函数确定 OEIS A233125 的四列数组在每个高度的计数，并给出条目中列出的四阶递推。",
+      "statement": "对每个正整数 $n$，设 $a(n)$ 为满足以下条件的 $n\\times4$ 数组的个数。数组的元素取自 $\\{0,1,2,3,4,5\\}$。\n\n- 左上角的元素为 $0$。\n- 水平或竖直相邻的两个元素不相等，且它们的和不为 $5$。\n- 按行从上到下读，每行从左到右读。每次出现 $2$、$3$ 或 $4$ 时，此前必须出现过 $1$。每次出现 $3$ 时，此前还必须出现过 $2$。\n\n证明 Mathar 为这些计数提出的普通生成函数。\n$$\n\\sum_{n\\ge 1} a(n)x^n=\\frac{x(10-704x+14336x^2-81920x^3)}{(1-16x)(1-144x+3840x^2-24576x^3)}.\n$$",
+      "title": "OEIS A233125 四列数组的 Mathar 生成函数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-124634-E25C-mathar-a233125-four-column-generating-function",
+  "review_scope": {
+    "boundary_cases": "At zero height the filter is empty. At height one the vertical guard has no instances. The denominator has constant coefficient one.",
+    "correspondence": {
+      "conclusion": "The denominator times the integer power series with coefficients a(n) equals the numerator, with both denominator factor signs normalized from the source.",
+      "correspondence": "OFFSET starts the reported sequence at n=1. The empty height fails the anchor, and the denominator constant term one allows passage between the quotient and the Lean equality.",
+      "definitions": "Each array is a function on Fin n × Fin 4 with values in Fin 6. Filtering all such functions by the four legality conjuncts gives the literal count.",
+      "hypotheses": "The upper-left entry is zero, each horizontal or vertical edge excludes equal or complementary colours, and each coloured cell satisfies the applicable earlier-colour conditions.",
+      "reviewer": "site-review-gr2_fU0lqxOpyB0cd-tFzqY1MbTPNcQUHwhwOpLibm4",
+      "scope": "The target covers every height at width four. The fourth-order recurrence with its initial data is equivalent, and the other fixed widths are distinct questions.",
+      "source_statement": "OEIS A233125 NAME, OFFSET and data specify Hardin’s count for positive heights. FORMULA line two gives the empirical ordinary generating function signed by Mathar."
+    },
+    "dependencies": "The target imports Mathlib for finite counts and formal series. The prior proof refers separately to the fixed TrureTuring theorem for the literal four-column count.",
+    "domains": "The rows use Fin n, columns use Fin 4, colours use Fin 6, count values are natural numbers, and the formal series has integer coefficients.",
+    "nonvacuity": "At height one (0, 1, 0, 2) is a legal row. The OEIS sequence starts 10, 896, 96256 and 10674176, consistent with the first four coefficients of the quotient.",
+    "preparer": "site-publication-bc13a710f2f9fa9d1b552aa6557f8d88fbcd1166",
+    "reviewer": "site-review-gr2_fU0lqxOpyB0cd-tFzqY1MbTPNcQUHwhwOpLibm4",
+    "source_sha256": "e74811bc97cab7eecf7a553e33222adc6c3cbde33eed5537b42d98449d9a94a0",
+    "target_digest": "593697d881819f7c3b4879bf8a34c80217bb7bc85659848dde947329a886c31b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. J. Mathar"
+    ],
+    "locator": "OEIS A233125, FORMULA, second line, “Empirical: G.f.”, credited to R. J. Mathar on 31 October 2015.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin defined the array count. R. J. Mathar supplied the empirical generating function. The fixed TrureTuring theorem proves the denominator-cleared identity for the same count at every height. The OEIS entry also lists an equivalent empirical recurrence when taken with the initial terms.\n\nR. H. Hardin 定义了数组计数，R. J. Mathar 给出了经验生成函数。固定版本的 TrureTuring 定理对所有高度证明了同一计数的去分母等式。OEIS 条目还列有经验递推式，它与初值合用即等价于生成函数公式。",
+    "revision": "bc13a710f2f9fa9d1b552aa6557f8d88fbcd1166",
+    "sha256": "e74811bc97cab7eecf7a553e33222adc6c3cbde33eed5537b42d98449d9a94a0"
+  },
+  "source_digest": "e74811bc97cab7eecf7a553e33222adc6c3cbde33eed5537b42d98449d9a94a0",
+  "sources": {
+    "README.md": {
+      "sha256": "e74811bc97cab7eecf7a553e33222adc6c3cbde33eed5537b42d98449d9a94a0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nprivate abbrev HardinA233125Row := Fin 4 → Fin 6\n\nprivate def hardinA233125Prior {n : ℕ} (f : Fin n → HardinA233125Row)\n    (i : Fin n) (j : Fin 4) (d : Fin 6) : Prop :=\n  ∃ r k, (r < i ∨ r = i ∧ k < j) ∧ f r k = d\n\nprivate def hardinA233125Normal {n : ℕ} (seen : Bool × Bool)\n    (f : Fin n → HardinA233125Row) : Prop :=\n  ∀ i j, ((f i j = 2 ∨ f i j = 3 ∨ f i j = 4) →\n    seen.1 = true ∨ hardinA233125Prior f i j 1) ∧\n    (f i j = 3 → seen.2 = true ∨ hardinA233125Prior f i j 2)\n\nprivate def hardinA233125Horizontal (c : HardinA233125Row) : Prop :=\n  ∀ j : Fin 3, c j.castSucc ≠ c j.succ ∧ (c j.castSucc).val + (c j.succ).val ≠ 5\n\nprivate def hardinA233125Vertical (c d : HardinA233125Row) : Prop :=\n  ∀ j : Fin 4, c j ≠ d j ∧ (c j).val + (d j).val ≠ 5\n\nprivate def hardinA233125Legal {n : ℕ} (A : Fin n × Fin 4 → Fin 6) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧\n    (∀ i, hardinA233125Horizontal (fun j => A (i, j))) ∧\n    (∀ (i : Fin n) (h : i.val + 1 < n),\n      hardinA233125Vertical (fun j => A (i, j)) (fun j => A (⟨i.val + 1, h⟩, j))) ∧\n    hardinA233125Normal (false, false) (fun i j => A (i, j))\n\n/-- Count the arrays with an upper-left entry equal to zero.\nThe two initial flags record that neither 1 nor 2 was seen before the scan.\nHeight zero contributes no arrays. -/\nnoncomputable def hardinA233125Count (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun A : Fin n × Fin 4 → Fin 6 => hardinA233125Legal A)).card\n\nopen PowerSeries in\n/-- The empirical ordinary generating function in OEIS A233125, with its denominator cleared. -/\ndef wishpool_target_prop : Prop :=\n  (1 - 16 * X) * (1 - 144 * X + 3840 * X ^ 2 - 24576 * X ^ 3) *\n      (PowerSeries.mk fun n => (hardinA233125Count n : ℤ)) =\n    X * (10 - 704 * X + 14336 * X ^ 2 - 81920 * X ^ 3)\n",
+    "state": "preparing",
+    "target_digest": "593697d881819f7c3b4879bf8a34c80217bb7bc85659848dde947329a886c31b"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Height one has four positions and no vertical edge. Height zero lacks an upper-left cell and its filtered set is empty.",
+      "clause": "array-count",
+      "conclusion": "The cardinality of that filter is exactly the number of literal normalized arrays of the specified dimensions at the chosen height.",
+      "definitions": "A function from Fin n × Fin 4 to Fin 6 assigns one integer colour from zero through five to every cell of an ordered array with n rows and four columns.",
+      "dependencies": "The count uses finite function enumeration, the legality predicate, and finite-set cardinality from Mathlib.",
+      "hypotheses": "The filter imposes the complete legality predicate on each enumerated array. Positions and colour values are fixed by the literal conditions in NAME.",
+      "nonvacuity": "The height-one row (0, 1, 0, 2) satisfies all conditions, and the source lists ten arrays at height one.",
+      "quantifiers": "The prose defines a count for each positive integer height. Lean defines the count on all natural heights so that it can supply every series coefficient.",
+      "scope_and_credit": "Hardin supplied the literal four-column count in OEIS A233125 NAME. The two-, three-, five-, six-, and seven-column counts have separate entries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first-cell check remains in force at height one. At height zero the existential ranges over the empty Fin 0.",
+      "clause": "upper-left-zero",
+      "conclusion": "The formal existential enforces precisely the top-left colour anchor stated by Hardin for every counted positive-height array.",
+      "definitions": "The pair consisting of row value zero and column zero is the unique upper-left position in any array of positive height.",
+      "dependencies": "The condition uses the natural value of a finite row index, the first finite column index, and equality in Fin 6.",
+      "hypotheses": "Positive height supplies the row of value zero. The clause requires the colour at its leftmost position to equal zero.",
+      "nonvacuity": "The displayed OEIS examples begin with zero. The row (0, 1, 0, 2) gives a direct legal instance at height one.",
+      "quantifiers": "An arbitrary candidate array must admit a row index of numeric value zero whose column-zero entry equals zero.",
+      "scope_and_credit": "OEIS A233125 NAME attributes the normalized array definition with top-left colour zero to R. H. Hardin.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every row has exactly three internal horizontal edges, with the final pair between columns two and three and no wraparound.",
+      "clause": "horizontal-bonds",
+      "conclusion": "For each horizontal edge the conjunction excludes a repeated endpoint and an endpoint equal to the complement five minus the other endpoint.",
+      "definitions": "For an index in Fin 3, castSucc addresses its current column and succ addresses the next column in Fin 4.",
+      "dependencies": "The adjacent-column maps come from Fin, and the sum test uses the natural values of Fin 6 colours.",
+      "hypotheses": "The endpoints must differ, and the sum of their natural colour values must differ from five. The colour values range from zero to five.",
+      "nonvacuity": "The consecutive pairs in (0, 1, 0, 2) have unequal entries with sums one, one, and two.",
+      "quantifiers": "The legality predicate applies the row test to each row, and the row test ranges over the three consecutive column pairs in that row.",
+      "scope_and_credit": "This is the horizontal part of the pair-exclusion condition in Hardin’s OEIS A233125 NAME.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are no vertical edges at height one, and the successor guard stops before an index outside the array.",
+      "clause": "vertical-bonds",
+      "conclusion": "The formal condition excludes equal and complementary colours along all vertical edges between consecutive rows.",
+      "definitions": "The row at index i.val + 1 is paired with row i, and the same column j is used as the endpoint in both rows.",
+      "dependencies": "The strict bound constructs the next Fin n index, and hardinA233125Vertical compares entries at each fixed column.",
+      "hypotheses": "For each such pair the two colours must differ and the sum of their natural values must differ from five.",
+      "nonvacuity": "The first two rows of the first source example, (0, 1, 0, 2) and (2, 0, 2, 5), satisfy the four vertical exclusions.",
+      "quantifiers": "The outer condition ranges over row indices with a successor inside the array, and the vertical test checks each of the four columns.",
+      "scope_and_credit": "Hardin’s NAME includes vertical neighbours. The test is formed entirely from consecutive rows and a shared column.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cell has no predecessor. The earlier-row disjunct keeps earlier colours available across a row boundary.",
+      "clause": "row-major-precedence",
+      "conclusion": "The formal predicate implements precisely the two conditional first-appearance orders across the row-major scan.",
+      "definitions": "The earlier-cell predicate comprises any cell in a strictly smaller row or any strictly smaller column in the same row.",
+      "dependencies": "The definition uses lexicographic comparison of finite row and column indices and the two false initial flags in legality.",
+      "hypotheses": "The legality predicate starts both seen flags at false. A 2, 3 or 4 triggers the earlier-1 test, and a 3 additionally triggers the earlier-2 test.",
+      "nonvacuity": "In the legal row (0, 1, 0, 2), the final colour two has the required earlier one, and the antecedent for the colour-three test is absent.",
+      "quantifiers": "The two implications apply at every cell. Each required earlier occurrence is witnessed by an existential pair of indices.",
+      "scope_and_credit": "The row-major precedence is part of Hardin’s NAME. It is a condition on the literal arrays whose series Mathar gave.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For positive heights, the first row has a second cell. The anchor, its horizontal edge, and normalization jointly force that second colour to be one.",
+      "clause": "additional-occurrence-and-diagonals",
+      "conclusion": "The stated assumptions specify the imposed tests. Diagonal pairs carry no direct bond test, and any additional presence follows from the stated rules.",
+      "definitions": "The full legality conjunction consists of the anchor, horizontal and vertical bonds, and the two conditional earlier-colour rules.",
+      "dependencies": "The listed legality conjuncts exhaust the filter, and the anchor and row-major implications account for occurrences.",
+      "hypotheses": "The only direct presence test is the zero anchor. The adjacency tests share a row or a column, and colour occurrences trigger the precedence implications.",
+      "nonvacuity": "The row (0, 1, 0, 2) omits colours three, four and five. The legal row (0, 1, 0, 1) also omits colour two.",
+      "quantifiers": "The occurrence and adjacency prose applies to the same arbitrary candidate array and its universally tested cells and edges.",
+      "scope_and_credit": "The prose unpacks Hardin’s explicit array conditions. The readout of colour occurrence concerns imposed requirements, including their stated conditional rules.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unique empty function of the cell domain fails the anchor test, so there is no counted empty array.",
+      "clause": "height-zero-convention",
+      "conclusion": "The formal sum beginning at n=1 and the Lean series indexed from n=0 have the same zero constant coefficient.",
+      "definitions": "At height zero the first-cell existential in hardinA233125Legal has an empty index type, making the filtered array set empty.",
+      "dependencies": "The zero coefficient comes from finite-set cardinality and the emptiness of Fin 0, as encoded directly by the target.",
+      "hypotheses": "The formalization uses the explicit assumption a(0)=0 and retains the upper-left requirement in the Lean definition at every height.",
+      "nonvacuity": "At height one the first term is ten in the OEIS data, and the height-zero convention leaves that coefficient at degree one.",
+      "quantifiers": "The source is indexed from height one. The series supplies the extra height-zero coefficient via the same natural-height count.",
+      "scope_and_credit": "The offset is given in OEIS A233125. The frozen English and Chinese assumptions state the height-zero extension used for the series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The product denominator has constant coefficient one. The numerator starts with X, and the coefficient of the series at height zero is zero.",
+      "clause": "formal-series-and-denominator",
+      "conclusion": "Multiplying the displayed quotient identity by the denominator yields exactly the target equation, and multiplying back by its inverse recovers the quotient.",
+      "definitions": "PowerSeries.mk constructs the series from the natural counts cast to integers. X denotes the formal indeterminate and D is the product on the left.",
+      "dependencies": "The correspondence uses Mathlib’s integer formal power series, the standard coefficientwise interpretation, and the unit criterion at constant term one.",
+      "hypotheses": "Each of the two displayed denominator factors has constant coefficient one. Their product is therefore a unit in the integer formal power series ring.",
+      "nonvacuity": "The unit calculation makes the quotient well defined in the stated coefficient ring, and the degree-one term encodes the first reported count, ten.",
+      "quantifiers": "The equality of formal power series compares the integer coefficient at every natural degree without a restriction on numerical values of x.",
+      "scope_and_credit": "The denominator is Mathar’s pair of factors from OEIS A233125 FORMULA line two, with both factor signs normalized.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "After sign normalization the denominator constant term is one and the numerator constant term is zero. The first four positive coefficients match OEIS.",
+      "clause": "mathar-generating-function",
+      "conclusion": "The target asserts the generating function in the positive proof direction. The coefficient identities follow the signed equality in Mathar’s formula.",
+      "definitions": "The numerator is X times the cubic with coefficients 10, −704, 14336 and −81920. The denominator factors are the displayed linear and cubic polynomials.",
+      "dependencies": "The target needs only Mathlib and the literal count. The separate candidate proof cites HardinA233125SquareStrip.result at the fixed TrureTuring commit.",
+      "hypotheses": "The series coefficients come from the literal Hardin count and the height-zero convention, and the denominator unit permits clearing.",
+      "nonvacuity": "The first four sequence entries are 10, 896, 96256 and 10674176. Expanding the denominator gives the listed homogeneous recurrence from height five.",
+      "quantifiers": "The displayed sum ranges over every positive height, and the Lean identity fixes the coefficients of the entire series.",
+      "scope_and_credit": "Mathar signed the empirical generating function on 31 October 2015. The companion fourth-order recurrence with the stated initial values expresses the same claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "20b6b15f54c10314103f3b95db0527876824f9d3ff647755b5951774117cd8a8",
+  "repository": "lean4human/L4H-20261210-124634-E25C-mathar-a233125-four-column-generating-function",
+  "reviewer_operation": "site-review-gr2_fU0lqxOpyB0cd-tFzqY1MbTPNcQUHwhwOpLibm4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README preserves the scope of OEIS A233125 NAME and OFFSET and the entire generating function in FORMULA line two. The clauses account for array dimensions, colours, all edge and row-major conditions, the height-zero convention and the formal series identity. The signed factors give the source quotient, and its companion recurrence with the first four entries is equivalent. The other fixed widths and archive follow-ups have separate coordinates.",
+  "source_digest": "e74811bc97cab7eecf7a553e33222adc6c3cbde33eed5537b42d98449d9a94a0",
+  "target_id": "proposition"
+}
