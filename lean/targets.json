@@ -24,6 +24,30 @@
           "value": "这一有理生成函数确定了整个计数数列，并给出 A233125 中所列的四阶递推。"
         }
       },
+      "review": {
+        "boundary_cases": "At zero height the filter is empty. At height one the vertical guard has no instances. The denominator has constant coefficient one.",
+        "correspondence": {
+          "conclusion": "The denominator times the integer power series with coefficients a(n) equals the numerator, with both denominator factor signs normalized from the source.",
+          "correspondence": "OFFSET starts the reported sequence at n=1. The empty height fails the anchor, and the denominator constant term one allows passage between the quotient and the Lean equality.",
+          "definitions": "Each array is a function on Fin n × Fin 4 with values in Fin 6. Filtering all such functions by the four legality conjuncts gives the literal count.",
+          "hypotheses": "The upper-left entry is zero, each horizontal or vertical edge excludes equal or complementary colours, and each coloured cell satisfies the applicable earlier-colour conditions.",
+          "reviewer": "site-review-gr2_fU0lqxOpyB0cd-tFzqY1MbTPNcQUHwhwOpLibm4",
+          "scope": "The target covers every height at width four. The fourth-order recurrence with its initial data is equivalent, and the other fixed widths are distinct questions.",
+          "source_statement": "OEIS A233125 NAME, OFFSET and data specify Hardin’s count for positive heights. FORMULA line two gives the empirical ordinary generating function signed by Mathar."
+        },
+        "dependencies": "The target imports Mathlib for finite counts and formal series. The prior proof refers separately to the fixed TrureTuring theorem for the literal four-column count.",
+        "domains": "The rows use Fin n, columns use Fin 4, colours use Fin 6, count values are natural numbers, and the formal series has integer coefficients.",
+        "evidence": {
+          "audit_sha256": "1a217deb54c0f292ea613612fb599ce6973204fbf48cab851f521c3a81dd13a1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "20b6b15f54c10314103f3b95db0527876824f9d3ff647755b5951774117cd8a8"
+        },
+        "nonvacuity": "At height one (0, 1, 0, 2) is a legal row. The OEIS sequence starts 10, 896, 96256 and 10674176, consistent with the first four coefficients of the quotient.",
+        "preparer": "site-publication-bc13a710f2f9fa9d1b552aa6557f8d88fbcd1166",
+        "reviewer": "site-review-gr2_fU0lqxOpyB0cd-tFzqY1MbTPNcQUHwhwOpLibm4",
+        "source_sha256": "e74811bc97cab7eecf7a553e33222adc6c3cbde33eed5537b42d98449d9a94a0",
+        "target_digest": "593697d881819f7c3b4879bf8a34c80217bb7bc85659848dde947329a886c31b"
+      },
       "source": {
         "authors": [
           "R. J. Mathar"
@@ -34,7 +58,7 @@
         "revision": "bc13a710f2f9fa9d1b552aa6557f8d88fbcd1166",
         "sha256": "e74811bc97cab7eecf7a553e33222adc6c3cbde33eed5537b42d98449d9a94a0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "593697d881819f7c3b4879bf8a34c80217bb7bc85659848dde947329a886c31b"
     }
   }
